@@ -25,7 +25,7 @@ def main():
 		return (id, left, top, w,h)
 	
 	content = [parse_spec(l.rstrip()) for l in fo]
-	print(content[0:10]) # should be a list of tuples (ID,x,y,w,h)
+	#print(content[0:10]) # should be a list of tuples (ID,x,y,w,h)
 	
 	# coords will output a list of ids[0] and then a list of tuple coordinates[1]
 	def coords(square):
@@ -39,22 +39,29 @@ def main():
 		
 	pair={}
 	dpair=0
-
-	for i in range(len(content)):	
-		c=coords(content[i])
+	l=[]
+	ld=[]
+	for square in content:	
+		c=coords(square)
 		for j in range(len(c[1])):
 			if c[1][j] not in pair:
 				pair[c[1][j]]=int(1)
 			else:
 				pair[c[1][j]]+=1
-		
+		l.append(c)
+	#print(l[0:3])
+	#print(len(l))
 	for v in pair.values():
 		if v>1:
 			dpair+=1
 	print(dpair)
-	#----Part 2----
-	
-	
+	#----Part 2----	
+	#for i in range(len(l)):
+		#for j in range(len(l[i][1])):
+			
+	for (id, coords) in l:
+		if all(pair[c] == 1 for c in coords):
+			print(id)
 	#----total time----
 	totalTime=round(time.time()-startTime,4)
 	print('total time: %s seconds' % (totalTime))
